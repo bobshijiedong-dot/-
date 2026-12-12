@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1K 房间改造方案</title>
+<meta name="claude:search" content="一个 1K 日式小公寓的整理与布局方案。可旋转的 3D 模型对比现状和改造后的家具位置与功能分区，红色标注问题点，彩色标注功能区。下面是问题诊断、分区规则、衣柜分层图、防潮与晾衣、执行步骤、丢弃方法、添置清单、可勾选的每日维持清单和待确认事项。类似室内设计提案或收纳整理计划书。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1221);--ink:light-dark(#191c24,#e9ecf3);--mute:light-dark(#596071,#a7afc1);
+--line:light-dark(#e5e2db,#253049);--soft:light-dark(#f5f3ef,#141c30);--stage:light-dark(#e8e5de,#101829);
+--tag:light-dark(#ffffff,#1b2439);--navy:#22345e;--red:light-dark(#cf3b28,#ff6a55);
+--z1:#6d7fd1;--z2:#c48236;--z3:#4e9a68;--z4:#e0663e;--z5:#8b8f9b;--z6:#3a9bb0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+h1{font-size:clamp(32px,5.2vw,52px);line-height:1.05;margin:0 0 14px;font-weight:700}
+h2{font-size:clamp(24px,3.2vw,34px);line-height:1.2;margin:0 0 14px;font-weight:700}
+h3{font-size:18px;line-height:1.35;margin:0 0 8px}
+p{margin:0 0 12px;max-width:70ch}
+ul{margin:0 0 12px;padding-left:1.2em}
+li{margin:2px 0}
+a{color:inherit}
+.mute{color:var(--mute)}
+.sm{font-size:14px}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}
+button:focus-visible,input:focus-visible,a:focus-visible,label:focus-within{outline:3px solid var(--z2);outline-offset:2px}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;padding-block:clamp(24px,3.4vw,48px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 56px;align-items:end}
+.hero p{font-size:17px;color:#e6ebf7}
+.hero p b{color:#fff}
+.phase{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.phase li{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-top:1px solid rgba(255,255,255,.28);padding:9px 0;margin:0}
+.phase b{font-weight:500;color:#c3cdea;font-size:15px;flex:none}
+.phase span{font-size:clamp(18px,2vw,22px);font-weight:700;text-align:right}
+@media(max-width:820px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* 3D stage */
+.stage-band{background:var(--stage)}
+#stage{position:relative;height:clamp(420px,66vh,720px);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#cv{display:block;width:100%;height:100%;cursor:grab}
+#cv:active{cursor:grabbing}
+#tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tag{position:absolute;left:0;top:0;white-space:nowrap;font-size:13px;line-height:1.3;padding:5px 10px;border-radius:999px;background:var(--tag);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.2);visibility:hidden;will-change:transform}
+.tag::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c,var(--z5));margin-right:6px;vertical-align:0}
+.tag::after{content:"";position:absolute;left:50%;bottom:-9px;width:2px;height:9px;margin-left:-1px;background:var(--c,var(--z5))}
+.tag.bad{background:var(--red);color:#fff;--c:var(--red)}
+.tag.bad::before{background:#fff}
+.ctl{position:absolute;left:12px;right:12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;pointer-events:none}
+.ctl>*{pointer-events:auto}
+.ctl.top{top:12px}.ctl.bot{bottom:12px}
+.seg{display:inline-flex;background:var(--tag);border-radius:999px;padding:3px;box-shadow:0 1px 5px rgba(0,0,0,.16)}
+.seg button{font:inherit;font-size:15px;border:0;background:transparent;color:var(--ink);min-height:44px;min-width:52px;padding:0 14px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.chk{display:inline-flex;align-items:center;gap:8px;background:var(--tag);color:var(--ink);border-radius:999px;padding:0 16px;min-height:50px;font-size:15px;box-shadow:0 1px 5px rgba(0,0,0,.16);cursor:pointer}
+.chk input{width:18px;height:18px;margin:0;accent-color:var(--navy)}
+.load{position:absolute;inset:0;display:grid;place-items:center;margin:0;max-width:none;color:var(--mute);padding:16px;text-align:center}
+.cap{display:flex;flex-wrap:wrap;gap:4px 32px;justify-content:space-between;padding-block:12px 18px}
+.cap p{margin:0}
+#cap-text{font-weight:500}
+
+/* nav */
+.nav{padding-block:10px;border-bottom:1px solid var(--line);background:var(--bg);z-index:5}
+@media(min-width:900px){.nav{position:sticky;top:0}}
+.nav .scroll{display:flex;gap:6px}
+.nav a{padding:9px 14px;border-radius:999px;text-decoration:none;background:var(--soft);font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+
+section.band{border-bottom:1px solid var(--line)}
+.lead{font-size:17px}
+
+/* tables */
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6}
+th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:500;color:var(--mute);font-size:14px;white-space:nowrap}
+td:first-child{font-weight:500}
+td.ok{color:var(--z3);font-weight:500}
+.pri{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;background:var(--red);color:#fff}
+.pri.p2{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--mute);font-weight:400;font-size:13px}.stack td:empty{display:none}}
+
+/* zones */
+.moves{display:grid;gap:0;margin:8px 0 28px}
+.mv{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr) auto minmax(0,1fr);gap:4px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.mv b{font-size:17px}
+.mv .ar{color:var(--z4);font-weight:700}
+@media(max-width:600px){.mv{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.mv b{grid-column:1/-1}}
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.zone{background:var(--soft);border-radius:14px;padding:18px 18px 10px}
+.zone h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.zone h3 i{width:14px;height:14px;border-radius:4px;background:var(--c);flex:none}
+.zone h3 em{font-style:normal;font-size:13px;font-weight:500;color:var(--mute);margin-left:auto}
+.zone h3 em.m{color:var(--z4)}
+.zone dl{margin:0;display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:6px 10px;font-size:15px}
+.zone dt{color:var(--mute)}
+.zone dd{margin:0 0 6px}
+
+/* closet */
+.cl-wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:start}
+@media(max-width:860px){.cl-wrap{grid-template-columns:minmax(0,1fr)}}
+.cl-head{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);font-size:13px;color:var(--mute);padding:0 12px 4px}
+.cl-head span:last-child{text-align:center}
+.closet{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);border:10px solid #8a5a30;border-radius:4px;background:#f1ece3;color:#2a2520;font-size:14px;line-height:1.5}
+.closet>div{padding:10px 12px;border-bottom:5px solid #c9a679}
+.closet>div:nth-last-child(-n+2){border-bottom:0}
+.closet .bk{background:repeating-linear-gradient(135deg,#e6dccd 0 10px,#d9ccb9 10px 20px);border-left:2px dashed #8a5a30}
+.closet b{display:block;font-size:13px;color:#7a5431;font-weight:700}
+.closet .r1{min-height:64px}.closet .r2{min-height:150px}.closet .r3{min-height:120px}
+
+/* moisture */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px 48px;align-items:start}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 18px;font-weight:500}
+.flow span{background:var(--soft);padding:6px 12px;border-radius:8px}
+.flow i{font-style:normal;color:var(--mute)}
+.flow span.hot{background:var(--red);color:#fff}
+.note{background:var(--soft);border-radius:12px;padding:14px 16px;margin:0 0 12px;font-size:15px;max-width:none}
+.note b{color:var(--red)}
+
+/* steps */
+.step{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:4px 28px;padding:16px 0;border-top:1px solid var(--line)}
+.step:last-child{border-bottom:1px solid var(--line)}
+.step .when{font-weight:700;font-size:17px}
+.step .when small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.step ul{margin:0}
+@media(max-width:640px){.step{grid-template-columns:minmax(0,1fr)}}
+
+/* disposal flow */
+.chain4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px;margin:6px 0 22px;padding:0;list-style:none}
+.chain4 li{background:var(--soft);border-radius:10px;padding:12px 14px;margin:0;font-size:15px}
+.chain4 b{display:block;font-size:13px;color:var(--mute);font-weight:500}
+
+/* budget */
+.bar{display:flex;height:44px;border-radius:8px;overflow:hidden;margin:6px 0 6px}
+.bar span{width:var(--w);background:var(--c);color:#fff;font-size:13px;font-weight:500;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden}
+
+/* checks */
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+.ck{background:var(--soft);border-radius:14px;padding:18px}
+.ck h3{display:flex;justify-content:space-between;gap:8px}
+.ck h3 span{font-size:14px;font-weight:500;color:var(--mute)}
+.ck ul{list-style:none;margin:0;padding:0}
+.ck li{margin:0}
+.ck label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;min-height:44px;cursor:pointer;font-size:15px;border-top:1px solid var(--line)}
+.ck input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--z3)}
+.ck input:checked+span{color:var(--mute);text-decoration:line-through}
+
+/* summary */
+.end{background:var(--navy);color:#fff;border-bottom:0}
+.end h2{color:#fff}
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:clamp(16px,2vw,19px);font-weight:500;margin:0 0 18px}
+.chain span{background:rgba(255,255,255,.12);padding:8px 12px;border-radius:10px}
+.chain i{font-style:normal;color:#aebbe0}
+.chain span.k{background:#fff;color:var(--navy)}
+.end p{color:#d7def0}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="wrap hero-grid">
+  <div>
+   <h1>1K 房间改造方案</h1>
+   <p>房子不用换，家具也基本够用。现在的问题是：每个平面都变成了储物台，健身架变成了晾衣架，湿气没有出口。</p>
+   <p><b>改法：</b>只移动 3 件家具（茶桌、健身架、小衣架）。给每件物品一个固定位置。用除湿机同时解决晾衣和结露。</p>
+  </div>
+  <ol class="phase" aria-label="时间安排">
+   <li><b>今天</b><span>量尺寸 + 预约大件垃圾</span></li>
+   <li><b>第 1 个周末</b><span>丢弃 + 清洁</span></li>
+   <li><b>第 2 个周末</b><span>布局 + 收纳</span></li>
+   <li><b>第 3 周起</b><span>每天 10 分钟复位</span></li>
+  </ol>
+ </div>
+</header>
+
+<section class="stage-band" id="model" aria-label="3D 布局图">
+ <div id="stage">
+  <canvas id="cv" aria-label="房间 3D 模型，可拖动旋转"></canvas>
+  <div id="tags" aria-hidden="true"></div>
+  <div class="ctl top">
+   <div class="seg" role="group" aria-label="对比">
+    <button type="button" id="m-before" aria-pressed="false">现状</button>
+    <button type="button" id="m-after" aria-pressed="true">改造后</button>
+   </div>
+   <label class="chk"><input type="checkbox" id="show-tags" checked> 标注</label>
+  </div>
+  <div class="ctl bot">
+   <div class="seg" role="group" aria-label="视角" id="views">
+    <button type="button" data-v="room" aria-pressed="true">房间</button>
+    <button type="button" data-v="house" aria-pressed="false">全屋</button>
+    <button type="button" data-v="top" aria-pressed="false">俯视</button>
+    <button type="button" data-v="door" aria-pressed="false">门口</button>
+   </div>
+  </div>
+  <p class="load" id="load">3D 模型加载中…</p>
+ </div>
+ <div class="band cap" style="padding-block:12px 18px">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:4px 32px;justify-content:space-between;width:100%">
+   <p id="cap-text">改造后：6 个功能区。只移动茶桌、健身架、小衣架 3 件家具。点“现状”看问题点。</p>
+   <p class="mute sm">尺寸按照片估算：房间约 2.9 × 3.6 m（约 6 畳）。水回り（洗衣机、浴室、厕所）的位置是示意。“房间”视角只显示主房间，点“全屋”看厨房和水回り。拖动旋转，滚轮或双指缩放。</p>
+  </div>
+ </div>
+</section>
+
+<nav class="band nav" aria-label="章节">
+ <div class="wrap scroll">
+  <a href="#diag">诊断</a><a href="#zones">分区</a><a href="#closet">衣柜</a><a href="#damp">防潮晾衣</a><a href="#steps">步骤</a><a href="#toss">丢弃</a><a href="#buy">添置</a><a href="#keep">维持</a><a href="#check">待确认</a><a href="#sum">总结</a>
+ </div>
+</nav>
+
+<section class="band" id="diag">
+ <div class="wrap">
+  <h2>问题不是房间小，是物品没有固定位置</h2>
+  <p class="lead">我按 13 张照片整理了现状。下表按“现象 → 原因 → 后果 → 对策”排列。标“推测”的项目需要你现场确认。</p>
+  <div class="tw">
+  <table class="stack">
+   <thead><tr><th>现象</th><th>原因</th><th>后果</th><th>对策</th></tr></thead>
+   <tbody>
+    <tr><td>床垫还包着塑料膜，放在すのこ床架上</td><td>塑料膜不透气。睡觉时身体出汗，湿气向下走。</td><td>湿气留在床垫底部，床垫发霉。</td><td>拆掉塑料膜。床垫下加除湿垫。每周立起床垫通风一次。</td></tr>
+    <tr><td>飘窗附近墙角有黑色斑点（推测是霉）</td><td>角部屋有两面外墙。窗户是单层网入玻璃。冬天室内暖、玻璃冷，所以结露。</td><td>墙纸、窗帘、窗框长霉。</td><td>每天擦结露并通风。用除湿机。用消毒酒精擦霉斑。</td></tr>
+    <tr><td>健身架上挂满毛巾和床单</td><td>没有固定的晾衣方案。</td><td>健身架不能用，运动停止。湿衣服让房间更潮。</td><td>固定晾衣方案（见“防潮晾衣”）。健身架只用来练。</td></tr>
+    <tr><td>小衣架挂了约 20 件，挡住衣柜左门</td><td>衣柜里没有挂衣杆，衣服只能堆在搁板上。</td><td>衣柜难用，衣服更多地放到外面，形成循环。</td><td>衣柜加伸缩杆和抽屉。小衣架最多 5 件，并移位。</td></tr>
+    <tr><td>床头挡住衣柜右侧约 1/4</td><td>床长约 2 m，床墙不够长。</td><td>右侧很难取放。</td><td>右侧只放低频物品：行李箱、换季衣服。</td></tr>
+    <tr><td>书桌、茶桌、飘窗堆满小物和票据</td><td>小物和纸张没有定位置。定位置：每件物品固定的存放位置。</td><td>所有平面变成储物台。找东西花时间。</td><td>每类物品一个定位置。平面每晚清空。</td></tr>
+    <tr><td>厨房水槽堆着碗，地上有垃圾袋和纸箱</td><td>没有分类垃圾桶。碗筷不当天洗。</td><td>异味。招虫，夏天更严重。</td><td>放两个分类垃圾桶。碗筷不过夜。纸箱压平，按回收日扔。</td></tr>
+    <tr><td>白色层架过满，烤箱周围有塑料袋</td><td>一个层架放了太多类别。</td><td>烤箱发热，周围的塑料袋和纸有起火风险。</td><td>烤箱上方和两侧留空（距离按说明书）。层架按类别分层。</td></tr>
+    <tr><td>浴室地面、洗手池下水口发黑</td><td>湿度高，洗澡后地面有积水。</td><td>霉和水垢扩大，越晚越难清洁。</td><td>用含氯除霉剂清洁。洗澡后刮水。换气扇常开。</td></tr>
+   </tbody>
+  </table>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="zones">
+ <div class="wrap">
+  <h2>一个区域只做一件事：睡、做事、读、练</h2>
+  <p class="lead">你墙上贴着 “Read, lift, sprint, stretch, and meditate”。新布局给每个动作一个固定场所。行为有固定场所，就更容易开始。</p>
+  <div class="moves" aria-label="需要移动的家具">
+   <div class="mv"><b>茶桌</b><span>窗边墙角（杂物台）</span><span class="ar">→</span><span>飘窗前（阅读角）</span></div>
+   <div class="mv"><b>健身架</b><span>飘窗前（晾衣架）</span><span class="ar">→</span><span>飘窗南侧，背靠墙（只用来练）</span></div>
+   <div class="mv"><b>小衣架</b><span>衣柜门前（挡门）</span><span class="ar">→</span><span>衣柜和房门之间（最多 5 件）</span></div>
+  </div>
+  <div class="zones">
+   <article class="zone" style="--c:var(--z1)">
+    <h3><i></i>睡眠区：床<em>位置不变</em></h3>
+    <dl>
+     <dt>位置</dt><dd>床靠墙，床头朝门。照片推测这面是内墙。内墙不结露。床头远离窗户，冬天不受窗边冷空气影响。</dd>
+     <dt>改变</dt><dd>拆掉床垫塑料膜。床垫下加除湿垫。</dd>
+     <dt>规则</dt><dd>床上只放床品。起床后掀开被子 30 分钟再整理。床下保持空，让すのこ通风。</dd>
+    </dl>
+   </article>
+   <article class="zone" style="--c:var(--z2)">
+    <h3><i></i>工作区：升降桌<em>位置不变</em></h3>
+    <dl>
+     <dt>位置</dt><dd>主窗前。自然光从正面来。</dd>
+     <dt>桌面</dt><dd>只留 6 样：显示器、键盘、鼠标、台灯、1 台在用的笔记本、1 个水杯。</dd>
+     <dt>改变</dt><dd>显示器装支架。不用的电脑竖放。线缆进桌下线槽。水壶回厨房。钱包和钥匙去玄关。纸张进收件盘。</dd>
+     <dt>规则</dt><dd>每晚复位到这 6 样。</dd>
+    </dl>
+   </article>
+   <article class="zone" style="--c:var(--z3)">
+    <h3><i></i>阅读角：飘窗 + 茶桌<em class="m">茶桌移位</em></h3>
+    <dl>
+     <dt>位置</dt><dd>茶桌放在飘窗前。坐在办公椅上向右转，就能用。一把椅子服务两个区。</dd>
+     <dt>飘窗</dt><dd>只放：1–2 盆植物、正在读的书（最多 3 本）、精选手办一排。</dd>
+     <dt>移走</dt><dd>文件进收件盘。灰色容器（看起来像米桶）回厨房。药品放进避光的抽屉。</dd>
+     <dt>原因</dt><dd>飘窗日照强，冬天又冷。米、药品、纸张都不适合放在这里。</dd>
+    </dl>
+   </article>
+   <article class="zone" style="--c:var(--z4)">
+    <h3><i></i>运动区：健身架 + 中央空地<em class="m">健身架移位</em></h3>
+    <dl>
+     <dt>位置</dt><dd>健身架背靠飘窗南侧的墙，远离床。瑜伽垫立放在飘窗下。杠铃片放在健身架底座上。</dd>
+     <dt>规则</dt><dd>健身架上不挂任何衣物。中央地毯区保持空，用于拉伸、冥想、徒手训练。</dd>
+     <dt>例外</dt><dd>晾衣时，折叠晾衣架可以临时放在中央空地。衣服干了马上收。</dd>
+    </dl>
+   </article>
+   <article class="zone" style="--c:var(--z5)">
+    <h3><i></i>收纳区：内嵌衣柜 + 小衣架<em class="m">小衣架移位</em></h3>
+    <dl>
+     <dt>衣柜</dt><dd>按使用频率分层（见下一节）。</dd>
+     <dt>小衣架</dt><dd>移到衣柜和房门之间，不再挡衣柜门。只挂本周穿的外套和包，最多 5 件。</dd>
+     <dt>规则</dt><dd>挂第 6 件之前，先把一件收进衣柜或拿去洗。</dd>
+    </dl>
+   </article>
+   <article class="zone" style="--c:var(--z6)">
+    <h3><i></i>厨房与补给：冰箱、烤箱、白色层架<em>位置不变</em></h3>
+    <dl>
+     <dt>顶层</dt><dd>变成补给站：电热水壶、茶具、补剂（集中在一个盒子里）。</dd>
+     <dt>中层</dt><dd>保鲜膜、铝箔、袋子用文件盒竖放。干货装进密封罐。</dd>
+     <dt>底层</dt><dd>只放烤箱。上方和两侧留空。</dd>
+     <dt>地面</dt><dd>两个分类垃圾桶，放在冰箱和玄关之间。冰箱顶只放一个收纳篮。</dd>
+     <dt>规则</dt><dd>碗筷当天洗。</dd>
+    </dl>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="closet">
+ <div class="wrap cl-wrap">
+  <div>
+   <h2>衣柜按使用频率分层，被床挡住的部分放低频物品</h2>
+   <p class="lead">衣柜现在只有搁板，没有挂衣杆。所以衣服堆在搁板上，或者挂到外面的小衣架上。加一根伸缩杆，外面的衣服就能回到衣柜里。</p>
+   <ul>
+    <li>先量：内宽、内深、中段搁板以上的净高、中段搁板以下的净高。</li>
+    <li>重的放下层，最上层只放轻的。地震时上层的东西不会砸下来。</li>
+    <li>统一衣架：同一款薄型防滑衣架，同一个颜色。挂的件数更多，看起来也整齐。</li>
+    <li>衣柜底部放除湿剂，每 1–2 个月检查一次。</li>
+    <li>衣柜门前的地面不放任何东西。卫生纸存货放进衣柜下层或厨房层架。</li>
+   </ul>
+  </div>
+  <figure style="margin:0">
+   <div class="cl-head"><span>正常取放区（约 3/4）</span><span>床头挡住（约 1/4）</span></div>
+   <div class="closet" role="img" aria-label="衣柜分层示意图">
+    <div class="r1"><b>最上层（枕棚）</b>换季被子；2–3 个带盖收纳箱，贴标签，只放轻的。</div>
+    <div class="r1 bk"><b>最上层</b>空着或放轻的空箱。</div>
+    <div class="r2"><b>上段：伸缩杆挂衣</b>衬衫、外套、西装。按颜色或类别排。最常穿的挂在中间（门开口处）。</div>
+    <div class="r2 bk"><b>上段</b>不常穿的正装、换季外套（套防尘袋）。</div>
+    <div class="r3"><b>下段：抽屉收纳箱 × 3–4</b>T 恤、裤子、内衣袜子、运动服。一个抽屉一类。底部放除湿剂。</div>
+    <div class="r3 bk"><b>下段</b>行李箱、健身包。</div>
+   </div>
+   <figcaption class="mute sm" style="margin-top:8px">面向衣柜看。右侧被床头挡住的比例按照片估算。</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="band" id="damp">
+ <div class="wrap">
+  <h2>角部屋的代价是结露：通风、擦水、除湿一起做</h2>
+  <p class="lead">结露：暖湿空气碰到冷玻璃或冷墙面，空气里的水汽变成水珠。现在是 12 月，结露最严重的季节。</p>
+  <div class="flow"><span>两面外墙 + 单层玻璃</span><i>→</i><span>表面温度低</span><i>→</i><span>结露</span><i>→</i><span class="hot">墙纸、窗帘、床垫长霉</span></div>
+  <div class="two">
+   <div>
+    <h3>不同情况怎么做</h3>
+    <div class="tw">
+    <table class="stack">
+     <thead><tr><th>情况</th><th>做法</th></tr></thead>
+     <tbody>
+      <tr><td>冬天早上，窗户上有水珠</td><td>用结露刮水器擦掉，再开窗通风 5–10 分钟。</td></tr>
+      <tr><td>温湿度计显示湿度高于 60%</td><td>开除湿机。</td></tr>
+      <tr><td>湿度低于 40%</td><td>关除湿机。太干对喉咙和皮肤不好。</td></tr>
+      <tr><td>晴天，并且主窗外有阳台（需要确认）</td><td>在阳台晾衣。</td></tr>
+      <tr><td>雨天、冬天、晚上</td><td>折叠晾衣架放在中央空地。除湿机对着衣服吹。干了马上收。</td></tr>
+      <tr><td>浴室有换气扇</td><td>也可以在浴室装 2 根伸缩杆晾衣。晾衣时换气扇一直开。</td></tr>
+     </tbody>
+    </table>
+    </div>
+   </div>
+   <div>
+    <h3>除湿机选哪种</h3>
+    <div class="tw">
+    <table class="stack">
+     <thead><tr><th>类型</th><th>冬天</th><th>夏天</th><th>电费与特点</th></tr></thead>
+     <tbody>
+      <tr><td>沸石式（デシカント）</td><td class="ok">强</td><td>较弱</td><td>电费较高。房间会稍微变暖。</td></tr>
+      <tr><td>压缩机式（コンプレッサー）</td><td>较弱</td><td class="ok">强</td><td>电费较低。</td></tr>
+      <tr><td>混合式（ハイブリッド）</td><td class="ok">强</td><td class="ok">强</td><td>全年都好用。价格最高。</td></tr>
+     </tbody>
+    </table>
+    </div>
+    <p style="margin-top:12px">推荐混合式。预算不够时选沸石式，因为你的主要问题是冬天结露。</p>
+   </div>
+  </div>
+  <div class="two" style="margin-top:18px">
+   <p class="note"><b>网入玻璃注意：</b>网入りガラス贴隔热膜可能引起热裂。只买包装上标明“網入りガラス対応”的产品。</p>
+   <p class="note"><b>霉斑清洁：</b>墙纸上用消毒用酒精（消毒用エタノール）擦。含氯除霉剂可能让墙纸褪色，先在不显眼处试。含氯产品不能和酸性清洁剂混用。面积大或墙纸里面发黑时，先拍照，再联系管理公司。结露放着不管导致霉扩大时，退房时可能由租客负担修复费用（以合同和管理公司的判断为准）。</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="steps">
+ <div class="wrap">
+  <h2>先丢，再量，最后买：两个周末完成</h2>
+  <p class="lead">顺序的原因：如果先买收纳用品，你会把不需要的东西也收起来。丢完以后，剩下的数量才是真实的收纳需求。</p>
+  <div>
+   <div class="step"><div class="when">今天<small>约 30 分钟</small></div><ul>
+    <li>量尺寸：房间、衣柜内部、飘窗、书桌、冰箱旁的空隙。</li>
+    <li>预约粗大ごみ。年末排队时间长，现在就约。</li>
+    <li>买 45L 垃圾袋和温湿度计。</li>
+   </ul></div>
+   <div class="step"><div class="when">第 1 个周末 · 周六<small>丢弃，约 6 小时</small></div><ul>
+    <li>顺序：明显的垃圾 → 衣服 → 纸张 → 厨房和补剂 → 电子产品和线 → 纪念品（手办、照片）。衣服最容易判断，先练手；纪念品最难，放最后。</li>
+    <li>方法：同一类物品全部拿出来，放在床上。每件判断一次：留、丢、卖或送。</li>
+    <li>判断标准：过去一年用过，或者现在还愿意花钱再买。两条都不满足，就不留。</li>
+    <li>电脑：决定哪台在用。其他的备份后清除数据，准备卖或回收。</li>
+   </ul></div>
+   <div class="step"><div class="when">第 1 个周末 · 周日<small>清洁，约 4 小时</small></div><ul>
+    <li>拆掉床垫塑料膜。床垫立起来通风。</li>
+    <li>擦墙角和飘窗的霉斑。洗窗帘。</li>
+    <li>浴室地面和下水口除霉。厕所地面擦干净。</li>
+    <li>吸地毯。清理插座和插线板上的灰尘（积灰会引起漏电起火）。</li>
+   </ul></div>
+   <div class="step"><div class="when">第 2 个周末<small>布局 + 收纳</small></div><ul>
+    <li>移动茶桌、健身架、小衣架（位置见 3D 图）。</li>
+    <li>衣柜装伸缩杆和抽屉箱。衣服归位。</li>
+    <li>装桌下线槽和显示器支架。不用的电脑竖放。</li>
+    <li>厨房层架按“补给 / 消耗品 / 锅 / 烤箱”分层。放好分类垃圾桶。</li>
+    <li>完成后，给每个区拍一张“基准照片”。基准照片：一个区整理好时的样子，以后每天复位到这个样子。</li>
+   </ul></div>
+   <div class="step"><div class="when">第 3 周起<small>维持</small></div><ul>
+    <li>每天睡前 10 分钟，把各区复位到基准照片。</li>
+    <li>每周日 30 分钟：纸张、床品、地毯、垃圾日。</li>
+    <li>一进一出：买进一件衣服或小物，就送走一件。</li>
+   </ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="toss">
+ <div class="wrap">
+  <h2>大件先预约，小件按区的垃圾日历</h2>
+  <p class="lead">粗大ごみ：区政府按件收费回收的大件垃圾。流程如下。</p>
+  <ol class="chain4">
+   <li><b>预约</b>在区的粗大ごみ受付中心网站或电话预约，拿到受付番号。</li>
+   <li><b>买券</b>在便利店买“粗大ごみ処理券”，金额按预约时告知的。</li>
+   <li><b>贴券</b>写上受付番号或名字，贴在物品上。</li>
+   <li><b>放出</b>指定日期的早上，放到指定地点。</li>
+  </ol>
+  <div class="tw">
+  <table class="stack">
+   <thead><tr><th>物品</th><th>怎么处理</th><th>注意</th></tr></thead>
+   <tbody>
+    <tr><td>包装、过期食品、纸屑</td><td>按区的分类表和收集日放出。你厨房层架上那张垃圾分类传单就是依据。</td><td>按传单上写的时间放出。</td></tr>
+    <tr><td>纸箱、旧纸</td><td>压平、捆好，在资源 / 古紙日放出。</td><td>不要在门口堆放超过一周。</td></tr>
+    <tr><td>大件物品</td><td>粗大ごみ（上面的流程）。</td><td>尺寸标准按区规定。东京多数区是“一边约 30 cm 以上”。</td></tr>
+    <tr><td>还能穿的衣服</td><td>服装店回收箱（例如 UNIQLO / GU 回收自家品牌）、メルカリ、ジモティー。</td><td>回收规则会变，去之前确认。</td></tr>
+    <tr><td>不用的电脑、手机</td><td>先备份，再清除数据。交给厂商回收，或国家认定的回收业者（例如 リネットジャパン）。</td><td>不放进普通垃圾。回收条件以官网为准。</td></tr>
+    <tr><td>充电宝、锂电池、小家电</td><td>区的回收箱或家电店的回收箱。</td><td>锂电池混进普通垃圾，会在垃圾车里起火。</td></tr>
+    <tr><td>例外：冰箱、洗衣机、空调、电视</td><td>适用家電リサイクル法，不能按粗大ごみ扔。</td><td>这次你保留它们，这一行只作参考。</td></tr>
+   </tbody>
+  </table>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="buy">
+ <div class="wrap">
+  <h2>必须买的 12 样，合计约 5–12 万日元</h2>
+  <p class="lead">规则：先丢，再量，最后买。价格是大致范围，以购买时为准。</p>
+  <div class="bar" role="img" aria-label="必需品预算构成：除湿机约 46%，衣柜收纳约 17%，桌面约 16%，其他约 21%">
+   <span style="--w:46%;--c:var(--z4)">除湿机</span><span style="--w:17%;--c:var(--z5)">衣柜</span><span style="--w:16%;--c:var(--z2)">桌面</span><span style="--w:21%;--c:var(--z6)">其他</span>
+  </div>
+  <p class="mute sm">按价格中间值估算：除湿机约 46%，衣柜收纳约 17%，桌面约 16%，其他约 21%。</p>
+  <div class="tw">
+  <table class="stack">
+   <thead><tr><th>物品</th><th>用途</th><th>买之前确认</th><th>大致价格</th></tr></thead>
+   <tbody>
+    <tr><td><span class="pri">必需</span> 衣类干燥除湿机</td><td>晾衣 + 防结露防霉</td><td>类型见“防潮晾衣”；水箱容量</td><td>¥20,000–60,000</td></tr>
+    <tr><td><span class="pri">必需</span> 温湿度计</td><td>看到湿度，才知道通风和除湿有没有效果</td><td>—</td><td>¥1,000–2,000</td></tr>
+    <tr><td><span class="pri">必需</span> 折叠晾衣架</td><td>代替健身架晾衣</td><td>折叠后的厚度</td><td>¥2,000–5,000</td></tr>
+    <tr><td><span class="pri">必需</span> 强力伸缩杆 1 根 + 同款薄衣架约 30 个</td><td>衣柜上段挂衣</td><td>衣柜内宽；伸缩杆承重</td><td>¥3,000–6,000</td></tr>
+    <tr><td><span class="pri">必需</span> 押入れ用抽屉收纳箱 3–4 个</td><td>衣柜下段放叠好的衣服</td><td>衣柜内深；中段搁板以下的净高</td><td>每个 ¥2,000–3,500</td></tr>
+    <tr><td><span class="pri">必需</span> 细长分类垃圾桶 2 个</td><td>厨房，按区的分类</td><td>冰箱和玄关之间的宽度</td><td>¥2,000–5,000</td></tr>
+    <tr><td><span class="pri">必需</span> A4 文件盒 4 个 + 收件盘 1 个</td><td>纸张流程；厨房的保鲜膜和袋子也竖放进去</td><td>—</td><td>¥1,500–3,000</td></tr>
+    <tr><td><span class="pri">必需</span> 桌下线槽 + 夹式显示器支架</td><td>桌面清空；线缆跟着升降桌一起移动</td><td>桌板厚度；显示器背后的 VESA 孔</td><td>¥8,000–15,000</td></tr>
+    <tr><td><span class="pri">必需</span> 笔记本竖放支架</td><td>不用的电脑竖放</td><td>电脑厚度</td><td>¥1,500–3,000</td></tr>
+    <tr><td><span class="pri">必需</span> 结露刮水器 + 消毒用酒精 + 窗户吸水带</td><td>每天擦窗；擦霉斑</td><td>隔热膜只买“網入りガラス対応”</td><td>¥2,000–3,000</td></tr>
+    <tr><td><span class="pri">必需</span> 床垫除湿垫</td><td>放在すのこ和床垫之间</td><td>单人尺寸</td><td>¥2,000–4,000</td></tr>
+    <tr><td><span class="pri">必需</span> 磁吸钥匙挂 + 小托盘</td><td>贴在玄关门内侧：钥匙、钱包、耳机</td><td>先用冰箱磁铁试门是否吸</td><td>¥1,000–2,000</td></tr>
+    <tr><td><span class="pri p2">之后</span> 绿植 1–2 盆</td><td>飘窗。ポトス或サンスベリア，好养</td><td>—</td><td>¥1,000–3,000</td></tr>
+    <tr><td><span class="pri p2">之后</span> 伸缩式水槽沥水架</td><td>碗筷洗完直接沥干，台面不堆</td><td>水槽宽度</td><td>¥3,000–6,000</td></tr>
+    <tr><td><span class="pri p2">之后</span> 洗衣机上方置物架</td><td>洗剂、毛巾</td><td>洗衣机高度；水龙头位置</td><td>¥5,000–8,000</td></tr>
+    <tr><td><span class="pri p2">之后</span> 无线吸尘器</td><td>黑色地毯每周吸一次</td><td>—</td><td>¥10,000–30,000</td></tr>
+    <tr><td><span class="pri p2">之后</span> 防灾包</td><td>放在玄关附近</td><td>可以自己配：水、手电、充电宝、常用药</td><td>¥10,000–20,000</td></tr>
+    <tr><td><span class="pri p2">之后</span> 坐垫</td><td>中央空地：冥想、拉伸</td><td>—</td><td>¥2,000–4,000</td></tr>
+   </tbody>
+  </table>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="keep">
+ <div class="wrap">
+  <h2>每天 10 分钟，把房间复位到基准照片</h2>
+  <p class="lead">整理一次不难，难的是保持。下面的清单可以勾选。勾选状态只保存在这台设备的浏览器里：每天的清单每天清空，每周的清单每周清空。</p>
+  <div class="checks">
+   <div class="ck" id="ck-d"><h3>每天<span></span></h3><ul>
+    <li><label><input type="checkbox" id="d1"><span>起床：拉开窗帘，开窗 5–10 分钟，擦掉窗上的水珠</span></label></li>
+    <li><label><input type="checkbox" id="d2"><span>掀开被子 30 分钟，让床垫散湿，再整理</span></label></li>
+    <li><label><input type="checkbox" id="d3"><span>回家：钥匙钱包放玄关托盘，外套挂小衣架</span></label></li>
+    <li><label><input type="checkbox" id="d4"><span>饭后：碗筷当场洗</span></label></li>
+    <li><label><input type="checkbox" id="d5"><span>睡前 10 分钟：书桌、茶桌、飘窗复位到基准照片</span></label></li>
+   </ul></div>
+   <div class="ck" id="ck-w"><h3>每周日 30 分钟<span></span></h3><ul>
+    <li><label><input type="checkbox" id="w1"><span>处理收件盘：要办的、要存的、要扔的</span></label></li>
+    <li><label><input type="checkbox" id="w2"><span>换洗床单和枕套</span></label></li>
+    <li><label><input type="checkbox" id="w3"><span>吸地毯，擦地</span></label></li>
+    <li><label><input type="checkbox" id="w4"><span>看垃圾传单，确认本周的收集日</span></label></li>
+    <li><label><input type="checkbox" id="w5"><span>晴天：床垫立起来通风</span></label></li>
+   </ul></div>
+   <div class="ck" id="ck-m"><h3>每月<span></span></h3><ul>
+    <li><label><input type="checkbox" id="m1"><span>浴室和洗手池下水口除霉</span></label></li>
+    <li><label><input type="checkbox" id="m2"><span>检查衣柜除湿剂</span></label></li>
+    <li><label><input type="checkbox" id="m3"><span>检查冰箱和补剂的保质期</span></label></li>
+    <li><label><input type="checkbox" id="m4"><span>一进一出：本月买了什么，送走了什么</span></label></li>
+   </ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="check">
+ <div class="wrap">
+  <h2>这些是推测，动手前请确认</h2>
+  <div class="tw">
+  <table class="stack">
+   <thead><tr><th>项目</th><th>为什么要确认</th><th>怎么确认</th></tr></thead>
+   <tbody>
+    <tr><td>房间、衣柜、飘窗、书桌的实际尺寸</td><td>本页尺寸按照片估算（房间约 2.9 × 3.6 m）。</td><td>卷尺测量，记在手机里。</td></tr>
+    <tr><td>床靠的那面墙是不是内墙</td><td>方案假设床靠内墙。外墙更冷，更容易结露。</td><td>看物件资料的平面图，或冬天早上摸墙面温度。</td></tr>
+    <tr><td>主窗外有没有阳台</td><td>有阳台：晴天在阳台晾衣，并且书桌不能挡住出入。</td><td>看窗外。</td></tr>
+    <tr><td>霉斑的面积</td><td>小面积自己清洁。大面积先联系管理公司。</td><td>拍照记录。</td></tr>
+    <tr><td>浴室有没有换气扇或浴室干燥机</td><td>决定能不能在浴室晾衣。</td><td>看浴室天花板。</td></tr>
+    <tr><td>租约是否允许在墙上钉孔</td><td>决定挂钩用钉子还是免钉产品。</td><td>看合同。不确定时用免钉产品。</td></tr>
+    <tr><td>区的垃圾分类和收集日</td><td>分类方法和日期按区不同。</td><td>厨房层架上那张垃圾分类传单。</td></tr>
+    <tr><td>玄关门是否吸磁</td><td>磁吸钥匙挂需要钢门。</td><td>用冰箱磁铁试。</td></tr>
+    <tr><td>茶桌高度</td><td>约 55 cm 以上：配办公椅用。更矮：配坐垫用。</td><td>测量。</td></tr>
+    <tr><td>烤箱需要的散热距离</td><td>距离按机型不同。</td><td>看说明书或机身标签。</td></tr>
+   </tbody>
+  </table>
+  </div>
+ </div>
+</section>
+
+<section class="band end" id="sum">
+ <div class="wrap">
+  <h2>核心逻辑</h2>
+  <div class="chain"><span>丢掉多余物品</span><i>→</i><span>每件物品有定位置</span><i>→</i><span>平面每天清空</span><i>→</i><span>每个行为有专用区域</span><i>→</i><span>行为更容易开始</span><i>→</i><span class="k">习惯改变</span></div>
+  <div class="chain"><span>通风 + 擦结露 + 除湿</span><i>→</i><span>湿度保持 40–60%</span><i>→</i><span>不结露</span><i>→</i><span class="k">不长霉</span></div>
+  <p class="sm">本页依据 13 张照片推测布局和尺寸。家具位置、墙的内外、阳台有无，需要现场确认后再动手。</p>
+ </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+/* ---------- checklists (work without 3D) ---------- */
+const now=new Date();
+const pad=n=>String(n).padStart(2,'0');
+const dayKey=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+const mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-((now.getDay()+6)%7));
+const weekKey=`${mon.getFullYear()}-${pad(mon.getMonth()+1)}-${pad(mon.getDate())}`;
+const monthKey=`${now.getFullYear()}-${pad(now.getMonth()+1)}`;
+const lists=[['ck-d','room-plan:d:'+dayKey],['ck-w','room-plan:w:'+weekKey],['ck-m','room-plan:m:'+monthKey]];
+const load=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+for(const [id,key] of lists){
+ const box=document.getElementById(id),st=load(key),boxes=[...box.querySelectorAll('input')],out=box.querySelector('h3 span');
+ const upd=()=>{out.textContent=`${boxes.filter(b=>b.checked).length} / ${boxes.length}`};
+ boxes.forEach(b=>{b.checked=!!st[b.id];b.addEventListener('change',()=>{st[b.id]=b.checked;save(key,st);upd()})});
+ upd();
+}
+}
+{
+/* ---------- 3D model ---------- */
+const $=s=>document.querySelector(s);
+const stage=$('#stage'),cv=$('#cv'),loadEl=$('#load');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!window.THREE||!THREE.OrbitControls){loadEl.textContent='3D 模型没有加载成功。请检查网络后刷新页面。下面的文字方案不受影响。';}
+else{try{build()}catch(e){loadEl.textContent='3D 模型无法显示（浏览器可能不支持 WebGL）。下面的文字方案不受影响。';console.error(e)}}
+
+function build(){
+const W=2.9,D=3.6,D2=6.4,H=2.4,T=0.1,CUT=0.16;
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
+loadEl.remove();
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(40,1,0.05,120);
+const controls=new THREE.OrbitControls(camera,cv);
+controls.enableDamping=true;controls.dampingFactor=0.08;controls.maxPolarAngle=Math.PI*0.49;controls.minDistance=0.6;controls.maxDistance=24;controls.screenSpacePanning=true;
+
+const hemi=new THREE.HemisphereLight(0xffffff,0xbfae96,0.95);scene.add(hemi);
+scene.add(new THREE.AmbientLight(0xffffff,0.22));
+const sun=new THREE.DirectionalLight(0xfff3e2,1.0);sun.position.set(8,12,-4);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-7,right:7,top:7,bottom:-7,near:1,far:40});sun.shadow.camera.updateProjectionMatrix();
+sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.02;sun.target.position.set(1,0,3.2);scene.add(sun,sun.target);
+
+/* helpers */
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=rng(20261212);
+const mc={};
+function mat(c,o){const k=c+'|'+(o?JSON.stringify(o):'');if(!mc[k]){const m=new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85,metalness:0},o||{}));m.color.convertSRGBToLinear();mc[k]=m}return mc[k]}
+const gc={};
+function B(x1,z1,x2,z2,y1,y2,m,g,ns){const w=Math.abs(x2-x1),d=Math.abs(z2-z1),h=Math.abs(y2-y1);if(w<1e-4||d<1e-4||h<1e-4)return null;const k=w.toFixed(3)+'_'+h.toFixed(3)+'_'+d.toFixed(3);const geo=gc[k]||(gc[k]=new THREE.BoxGeometry(w,h,d));const o=new THREE.Mesh(geo,m);o.position.set((x1+x2)/2,(y1+y2)/2,(z1+z2)/2);o.receiveShadow=true;o.castShadow=!ns;g.add(o);return o}
+function Cy(x,z,y1,y2,r,m,g,seg){const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,y2-y1,seg||18),m);o.position.set(x,(y1+y2)/2,z);o.castShadow=o.receiveShadow=true;g.add(o);return o}
+const ico=new THREE.IcosahedronGeometry(1,1);
+function L(x,y,z,s,c,g,fl){fl=fl||.55;const o=new THREE.Mesh(ico,mat(c,{flatShading:true}));o.scale.set(s*(1+R()*.5),s*fl,s*(1+R()*.5));o.position.set(x,y+s*fl*.8,z);o.rotation.y=R()*6;o.castShadow=o.receiveShadow=true;g.add(o);return o}
+function pile(x1,z1,x2,z2,y,n,cols,g,s){s=s||.07;for(let i=0;i<n;i++){const x=x1+R()*(x2-x1),z=z1+R()*(z2-z1),c=cols[i%cols.length];if(R()<.45)L(x,y,z,s*(.7+R()*.8),c,g);else{const w=s*(1.2+R()*1.6),h=s*(.4+R()*1.6),d=s*(1+R()*1.4);const o=B(x-w/2,z-d/2,x+w/2,z+d/2,y,y+h,mat(c),g);if(o)o.rotation.y=R()*3}}}
+function papers(x1,z1,x2,z2,y,n,g){for(let i=0;i<n;i++){const x=x1+R()*(x2-x1),z=z1+R()*(z2-z1);const o=B(x-.1,z-.145,x+.1,z+.145,y+i*.004,y+i*.004+.003,mat(i%3?0xf3f1ea:0xe6e0cf),g,true);o.rotation.y=R()*3}}
+function woodTex(){const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');const r=rng(11),rows=8,rh=512/rows;for(let i=0;i<rows;i++){let x=-r()*220;while(x<512){const len=170+r()*230;g.fillStyle=`hsl(${25+r()*5},${40+r()*10}%,${37+r()*9}%)`;g.fillRect(x,i*rh,len,rh);g.strokeStyle='rgba(60,30,10,.10)';for(let k=0;k<6;k++){const y=i*rh+r()*rh;g.beginPath();g.moveTo(x,y);g.lineTo(x+len,y+(r()-.5)*5);g.stroke()}g.fillStyle='rgba(35,18,5,.35)';g.fillRect(x,i*rh,2,rh);x+=len}g.fillStyle='rgba(35,18,5,.3)';g.fillRect(0,i*rh,512,2)}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t}
+const wood=woodTex();
+function woodMat(w,d){const t=wood.clone();t.needsUpdate=true;t.repeat.set(w/1.6,d/1.6);return new THREE.MeshStandardMaterial({map:t,roughness:.7})}
+
+const C={wall:0xf1eee8,cut:0xcbc3b5,white:0xf4f3f0,oak:0xd8b98a,oak2:0xc59a60,walnut:0x5b3a25,door:0x9a6838,black:0x1d1e21,dark:0x2c2d31,steel:0xbfc4c9,navy:0x22345e,sheet:0x8d8680,duvet:0xd3d2cf,rug:0x26272b,tile:0xe2ddd3,bath:0xb5c0b6};
+const steel=mat(C.steel,{roughness:.35,metalness:.55});
+const glass=mat(0xa8cfe4,{transparent:true,opacity:.28,roughness:.1,depthWrite:false});
+
+const room=new THREE.Group(),hall=new THREE.Group(),BEF=new THREE.Group(),AFT=new THREE.Group(),bh=new THREE.Group(),ah=new THREE.Group();hall.add(bh,ah);
+scene.add(room,hall,BEF,AFT);
+const tagged=[];const tg=(o,m)=>{o.userData.m=m;tagged.push(o);return o};
+
+/* walls */
+const walls=[];
+function run(dir,t1,t2,a1,a2,holes,top,g,m){let s=a1;const hs=holes.slice().sort((p,q)=>p.a-q.a);const seg=(p,q,y1,y2)=>{if(q-p<1e-3||y2-y1<1e-3)return;dir==='x'?B(p,t1,q,t2,y1,y2,m,g):B(t1,p,t2,q,y1,y2,m,g)};for(const h of hs){seg(s,h.a,0,top);if(h.y1>0)seg(h.a,h.b,0,Math.min(h.y1,top));if(h.y2<top)seg(h.a,h.b,h.y2,top);s=h.b}seg(s,a2,0,top)}
+function wall(dir,t1,t2,a1,a2,holes,inside,parent){const full=new THREE.Group(),cut=new THREE.Group();run(dir,t1,t2,a1,a2,holes,H,full,mat(C.wall));run(dir,t1,t2,a1,a2,holes.filter(h=>h.y1<=0),CUT,cut,mat(C.cut));parent.add(full,cut);const w={full,cut,inside};walls.push(w);return w}
+const NW=wall('x',-T,0,-T,W+T,[{a:.35,b:2.25,y1:.8,y2:2.0}],p=>p.z>0,room);
+const EW=wall('z',W,W+T,0,D,[{a:.55,b:2.25,y1:.78,y2:2.0}],p=>p.x<W,room);
+const SW=wall('x',D,D+T,-.9,W+T,[{a:1.4,b:2.15,y1:0,y2:2.0}],p=>p.z<D,room);
+const WW=wall('z',-T,0,0,D,[{a:1.8,b:D,y1:0,y2:2.2}],p=>p.x>0,room);
+wall('z',-.9,-.8,1.7,D,[],p=>p.x>-.8,room);
+wall('x',1.7,1.8,-.9,-T,[],p=>p.z>1.75,room);
+const HE=wall('z',W,W+T,D+T,D2+T,[{a:3.9,b:5.0,y1:1.05,y2:1.9}],p=>p.x<W,hall);
+const HS=wall('x',D2,D2+T,-.9,W+T,[{a:1.35,b:2.15,y1:0,y2:2.0}],p=>p.z<D2,hall);
+wall('z',-.9,-.8,D+T,D2,[],p=>p.x>-.8,hall);
+const PH=1.05;
+run('z',1.2,1.28,D+T,D2,[{a:3.85,b:4.6,y1:0,y2:2}],PH,hall,mat(C.wall));
+run('x',4.8,4.88,-.8,1.2,[{a:.35,b:.95,y1:0,y2:2}],PH,hall,mat(C.wall));
+run('z',-.04,.04,D+T,4.8,[{a:3.85,b:4.5,y1:0,y2:2}],PH,hall,mat(C.wall));
+
+/* floors */
+B(0,0,W,D,-.06,0,woodMat(W,D),room,true);
+B(-.8,1.8,0,D,-.06,.02,mat(0xe9e5dd),room,true);
+B(1.4,D,2.15,D+T,-.06,.004,mat(C.oak2),room,true);
+B(1.28,D+T,W,5.85,-.06,0,woodMat(W-1.28,5.85-D),hall,true);
+B(2.2,5.85,W,D2,-.06,0,woodMat(.7,.55),hall,true);
+B(1.28,5.85,2.2,D2,-.2,-.14,mat(0xb9b3a8),hall,true);
+B(1.28,5.83,2.2,5.87,-.2,0,mat(0x6b4a2e),hall);
+B(-.8,D+T,1.2,D2,-.06,0,mat(C.tile),hall,true);
+B(1.05,.86,2.66,3.34,0,.014,mat(C.rug,{roughness:1}),room,true);
+
+/* windows, curtains, AC */
+const curtain=(dir,a1,a2,c,y1,y2,g,inv)=>{const n=Math.max(3,Math.round((a2-a1)/.09)),w=(a2-a1)/n;for(let i=0;i<n;i++){const o=i%2?0:.03,s=inv?-1:1;const p1=c+s*o,p2=c+s*(o+.045);dir==='x'?B(a1+i*w,Math.min(p1,p2),a1+(i+1)*w+.002,Math.max(p1,p2),y1,y2,mat(C.navy,{roughness:1}),g):B(Math.min(p1,p2),a1+i*w,Math.max(p1,p2),a1+(i+1)*w+.002,y1,y2,mat(C.navy,{roughness:1}),g)}};
+B(.35,-.065,2.25,-.045,.8,2.0,glass,NW.full,true);
+for(const [x1,x2,y1,y2] of [[.35,2.25,.8,.83],[.35,2.25,1.97,2.0],[.35,.38,.8,2.0],[2.22,2.25,.8,2.0],[1.28,1.32,.8,2.0]])B(x1,-.075,x2,-.035,y1,y2,steel,NW.full);
+curtain('x',.06,.5,.02,.06,2.24,NW.full);curtain('x',2.1,2.62,.02,.06,2.24,NW.full);
+B(.03,.02,2.75,.07,2.24,2.27,steel,NW.full);
+B(0,2.0,.24,2.8,2.0,2.3,mat(C.white),WW.full);
+B(.22,2.05,.25,2.75,2.02,2.05,mat(0xdedcd6),WW.full);
+/* bay window (出窓) */
+B(W-.03,.55,W+.38,2.25,.76,.8,mat(0x7a5638,{roughness:.5}),room);
+B(W+T,.55,W+.38,2.25,.3,.76,mat(C.wall),EW.full);
+B(W,.55,W+.38,2.25,2.0,2.06,mat(C.wall),EW.full);
+B(W+.36,.57,W+.38,2.23,.8,2.0,glass,EW.full,true);
+B(W+.02,.55,W+.38,.57,.8,2.0,glass,EW.full,true);B(W+.02,2.23,W+.38,2.25,.8,2.0,glass,EW.full,true);
+for(const z of [.57,1.4,2.21])B(W+.35,z,W+.39,z+.03,.8,2.0,steel,EW.full);
+curtain('z',.56,.84,W-.02,.8,2.12,EW.full,true);curtain('z',1.96,2.24,W-.02,.8,2.12,EW.full,true);
+/* closet shell */
+B(-.8,1.8,0,D,.76,.8,mat(C.oak),room);B(-.8,1.8,0,D,1.76,1.79,mat(C.oak),room);
+for(const [z1,z2] of [[1.8,2.03],[2.03,2.26],[3.14,3.37],[3.37,3.6]]){B(-.02,z1+.003,.02,z2-.003,.02,2.18,mat(C.door,{roughness:.6}),room)}
+/* fixtures in hall */
+B(2.3,3.85,W,5.1,0,.82,mat(C.white),hall);B(2.28,3.85,W,5.1,.82,.86,steel,hall);
+B(2.33,3.9,2.88,4.45,.86,.93,mat(0x3a3b3e),hall);Cy(2.6,4.05,.93,.95,.07,mat(0x18191b),hall);Cy(2.6,4.3,.93,.95,.07,mat(0x18191b),hall);
+B(2.36,4.56,2.84,5.02,.861,.866,mat(0x8f959b,{roughness:.3,metalness:.6}),hall,true);
+B(2.84,4.75,2.88,4.8,.86,1.12,steel,hall);B(2.7,4.75,2.88,4.8,1.1,1.13,steel,hall);
+B(2.55,3.85,W,4.45,1.62,2.3,mat(C.white),HE.full);
+B(2.32,5.15,2.88,5.75,0,1.42,mat(C.black,{roughness:.5}),hall);B(2.31,5.16,2.32,5.74,.9,.91,mat(0x555555),hall);
+B(1.28,4.45,1.66,4.47,0,1.3,mat(C.white),hall);B(1.28,5.23,1.66,5.25,0,1.3,mat(C.white),hall);
+for(const y of [.02,.42,.8,1.28])B(1.28,4.45,1.66,5.25,y,y+.02,mat(C.white),hall);
+B(1.31,4.55,1.62,4.95,.04,.27,mat(0xe9d9d6),hall);B(1.61,4.6,1.62,4.9,.08,.22,mat(0x333333),hall);
+B(1.35,D2+.01,2.15,D2+.05,-.14,2.0,mat(0x5e6066,{roughness:.5}),HS.full);B(2.0,D2,2.08,D2+.01,.95,1.0,steel,HS.full);
+B(.1,4.15,.7,4.72,0,.95,mat(C.black,{roughness:.4}),hall);B(.12,4.17,.68,4.5,.95,.96,mat(0x9aa3ab),hall);
+Cy(.22,4.6,.96,1.16,.045,mat(0x9eb2e0),hall);Cy(.34,4.6,.96,1.18,.045,mat(0xe0663e),hall);
+B(-.78,4.92,-.05,6.36,0,.55,mat(C.bath),hall);B(-.72,4.98,-.11,6.3,.55,.556,mat(0x8f9c91),hall,true);
+B(.35,6.06,.8,6.36,.72,.82,mat(C.white),hall);
+B(-.78,4.0,-.6,4.42,.42,.85,mat(C.white),hall);Cy(-.42,4.21,0,.4,.19,mat(C.white),hall);Cy(-.4,4.21,.4,.43,.2,mat(0xe9e4dc),hall);
+
+/* common furniture */
+B(.02,.06,1.0,2.08,0,.13,mat(C.oak),room);
+for(let i=1;i<6;i++)B(.02+i*.163,.06,.03+i*.163,2.08,.129,.131,mat(0x9a7a4e),room,true);
+B(.04,.08,.98,2.06,.13,.29,mat(C.sheet),room);
+B(.18,1.74,.82,2.02,.29,.4,mat(0xf2f2f0),room);
+const walM=mat(C.walnut,{roughness:.55});
+B(1.02,.06,2.42,.76,.70,.735,walM,room);
+for(const x of [1.12,2.32]){B(x-.035,.36,x+.035,.46,.04,.70,mat(C.black),room);B(x-.04,.1,x+.04,.72,0,.04,mat(C.black),room)}
+function chair(x,z,ry,g){const c=new THREE.Group(),k=mat(C.black,{roughness:.6});B(-.25,-.25,.25,.25,.44,.52,k,c);B(-.23,.22,.23,.27,.56,1.12,mat(0x2e2f34,{roughness:.95}),c);B(-.15,.24,.15,.28,1.15,1.3,k,c);B(-.29,-.15,-.25,.18,.62,.66,k,c);B(.25,-.15,.29,.18,.62,.66,k,c);B(-.29,0,-.26,.04,.52,.62,k,c);B(.26,0,.29,.04,.52,.62,k,c);Cy(0,0,.08,.44,.03,steel,c);for(let i=0;i<5;i++){const a=i/5*Math.PI*2;const l=B(-.02,-.15,.02,.15,.05,.08,k,c);l.position.set(Math.sin(a)*.15,.065,Math.cos(a)*.15);l.rotation.y=a}c.position.set(x,0,z);c.rotation.y=ry;g.add(c);return c}
+chair(1.82,1.18,0,room);
+function teaTable(x1,z1,x2,z2,g){const m=mat(0x4b3324,{roughness:.6});B(x1,z1,x2,z2,.56,.6,m,g);const i=.04;for(const [x,z] of [[x1+i,z1+i],[x2-i,z1+i],[x1+i,z2-i],[x2-i,z2-i]])B(x-.02,z-.02,x+.02,z+.02,0,.56,m,g)}
+function power(px,pz,ry,g,drape){const p=new THREE.Group(),k=mat(0x18181a,{roughness:.5}),t=.03;for(const x of [-.38,.38]){B(x-t,-t,x+t,t,0,2.05,k,p);B(x-t,-.05,x+t,.6,0,.05,k,p);B(x-.02,0,x+.02,.38,1.12,1.16,k,p)}B(-.46,-t,.46,t,2.02,2.08,k,p);B(-.46,0,-.42,.22,2.0,2.04,k,p);B(.42,0,.46,.22,2.0,2.04,k,p);B(-.38,.0,.38,.03,.3,.34,k,p);B(-.14,.03,.14,.08,.85,1.3,mat(0x2a2a2d),p);
+ if(drape){const cols=[0xd2c8b8,0x4a5a86,0x56679a,0x9aa0a8,0x7d8597,0xa9afc0,0x2f2f33];let x=-.42;cols.forEach((c,i)=>{const w=.1+R()*.08;B(x,-.04-(i%2)*.02,x+w,.04+(i%2)*.02,.25+R()*.5,2.09,mat(c,{roughness:1}),p);x+=w*.85});B(.25,-.06,.44,.06,.55,1.3,mat(0x1d1d1f),p)}
+ p.position.set(px,0,pz);p.rotation.y=ry;g.add(p);return p}
+function hanger(x1,z1,x2,z2,axis,items,g){const k=mat(0x222224,{roughness:.5});if(axis==='z'){const x=(x1+x2)/2;for(const z of [z1,z2]){B(x-.015,z-.015,x+.015,z+.015,0,1.55,k,g);B(x1,z-.015,x2,z+.015,0,.03,k,g)}B(x-.012,z1,x+.012,z2,1.53,1.56,k,g);items.forEach((c,i)=>{const z=z1+.04+i*(z2-z1-.08)/Math.max(1,items.length-1);const h=.6+R()*.5;B(x-.21,z-.02,x+.21,z+.02,1.53-h,1.53,mat(c,{roughness:1}),g)})}else{const z=(z1+z2)/2;for(const x of [x1,x2]){B(x-.015,z-.015,x+.015,z+.015,0,1.55,k,g);B(x-.015,z1,x+.015,z2,0,.03,k,g)}B(x1,z-.012,x2,z+.012,1.53,1.56,k,g);items.forEach((c,i)=>{const x=x1+.08+i*(x2-x1-.16)/Math.max(1,items.length-1);const h=.7+R()*.3;B(x-.02,z-.19,x+.02,z+.19,1.53-h,1.53,mat(c,{roughness:1}),g)})}}
+function plant(x,z,y,s,g){Cy(x,z,y,y+.15*s,.075*s,mat(0xd9cbb8),g);L(x,y+.12*s,z,.15*s,0x4e8f55,g,.9);L(x+.04*s,y+.2*s,z-.03*s,.1*s,0x5ea865,g,1)}
+
+/* ---------- BEFORE ---------- */
+const bf=BEF;
+B(.01,.05,1.01,2.09,0,.305,mat(0xffffff,{transparent:true,opacity:.22,roughness:.15,depthWrite:false}),bf,true);
+L(.55,.29,1.05,.3,C.duvet,bf,.5);L(.35,.29,1.38,.24,0xc2c1bd,bf,.6);L(.74,.29,.72,.2,0x4a4c42,bf,.5);L(.36,.29,1.62,.13,0xf5f5f5,bf,.5);
+B(1.5,.2,2.15,.23,.92,1.3,mat(C.black),bf);B(1.78,.18,1.88,.3,.735,.92,mat(C.dark),bf);B(1.7,.15,1.95,.35,.735,.745,mat(C.dark),bf);
+B(1.1,.12,1.45,.15,.75,1.0,mat(0x80858c),bf);B(1.1,.12,1.45,.34,.735,.75,mat(0x9a9fa6),bf);
+B(1.06,.4,1.4,.64,.735,.75,mat(0x2c3340),bf);B(1.06,.38,1.4,.40,.75,.98,mat(0x1f2530),bf);
+B(2.02,.25,2.38,.5,.735,.765,mat(0x222225),bf);B(2.04,.27,2.36,.48,.765,.785,mat(0x2e2e31),bf);
+Cy(1.98,.6,.735,1.0,.07,glass,bf);Cy(1.62,.64,.735,.86,.04,glass,bf);
+B(1.5,.44,1.95,.57,.735,.755,mat(0x18191c),bf);Cy(1.12,.2,.735,.85,.055,mat(C.white),bf);
+B(2.0,.5,2.4,.74,.735,.738,mat(0x4aa3c9),bf,true);papers(2.1,.48,2.38,.72,.74,6,bf);
+pile(1.05,.62,1.4,.74,.735,4,[0xffffff,0x6a7bd0,0xe8c34a],bf,.04);
+teaTable(2.44,.08,2.87,.52,bf);Cy(2.74,.22,.6,.82,.08,mat(C.black),bf);
+pile(2.47,.1,2.85,.5,.6,13,[0x2b4ea0,0xffffff,0x6aa84f,0xe8c34a,0xd9d9d9,0xf08a24,0x3c8d5a],bf,.05);
+L(2.35,0,.92,.2,0x1a1a1c,bf,.7);B(2.5,.95,2.86,1.35,0,.015,mat(0xe8c96a),bf,true);papers(2.52,1.0,2.84,1.3,.016,4,bf);
+B(3.0,1.2,3.27,1.52,.8,1.08,mat(0xa9a39b),bf);papers(2.95,1.6,3.25,1.95,.8,5,bf);
+for(let i=0;i<7;i++)Cy(2.98+R()*.25,1.92+R()*.28,.8,.95+R()*.1,.025,mat([0xe7a1b0,0x222222,0xc0392b,0xf2d7c9,0x6b4f9a][i%5]),bf,10);
+B(2.96,.62,3.24,.9,.8,.86,mat(0xf0f0f0),bf);B(2.98,.64,3.22,.88,.86,.9,mat(0x1d4f91),bf);B(2.96,.95,3.2,1.12,.8,.9,mat(0x777269),bf);
+power(2.4,2.32,0,bf,true);
+hanger(.12,3.0,.52,3.52,'z',[0x1d1d1f,0x2c2c2e,0x5d6b5a,0xf4f4f4,0xc0392b,0x40508a,0xd8d0b8,0x1d1d1f,0x8a9a7b,0xe9e0c8,0x2e3440,0x1d1d1f,0xb0a080,0x606060],bf);
+L(.32,1.53,3.22,.2,0x3f4637,bf,.8);L(.32,1.65,3.36,.14,0x40508a,bf,.8);
+for(let i=0;i<3;i++)Cy(.32,3.28,i*.03,i*.03+.03,.2,mat(0x141414),bf);
+Cy(2.0,3.4,0,.62,.065,mat(0x2a3a3a),bf);
+L(1.9,0,3.42,.12,0xf2c230,bf,.4);
+L(-.5,1.79,2.2,.18,0x9b2f3f,bf);L(-.35,1.79,2.6,.15,0xeeeeee,bf);B(-.6,3.0,-.2,3.4,1.79,1.93,mat(0xd9d9d9),bf);L(-.4,1.79,2.9,.14,0xf3f3f3,bf);
+pile(-.75,1.85,-.05,3.55,.8,18,[0x1c1c1e,0xd9c9a8,0x8e9a7a,0xf0ece2,0xb63a2a,0x3b3f5c],bf,.12);
+B(-.75,2.0,-.3,2.55,.02,.6,mat(0x4a4d52),bf);pile(-.75,2.6,-.1,3.5,.02,10,[0x1c1c1e,0xffffff,0x2d2f33,0x6b4f3a],bf,.12);
+B(.08,2.55,.42,2.85,0,.28,mat(0x2f7fd0),bf);B(.1,2.9,.4,3.12,0,.22,mat(0xf2f2f2),bf);Cy(.25,2.4,0,.2,.11,mat(0xe9eef7),bf);
+const moldM=mat(0x34352f,{transparent:true,opacity:.5,depthWrite:false});
+const moldN=new THREE.Group(),moldE=new THREE.Group();NW.full.add(moldN);EW.full.add(moldE);tg(moldN,'before');tg(moldE,'before');
+for(let i=0;i<9;i++){const o=new THREE.Mesh(new THREE.CircleGeometry(.03+R()*.05,12),moldM);o.position.set(2.55+R()*.33,.25+R()*.75,.003);moldN.add(o)}
+for(let i=0;i<9;i++){const o=new THREE.Mesh(new THREE.CircleGeometry(.03+R()*.05,12),moldM);o.position.set(W-.003,.25+R()*.55,.06+R()*.48);o.rotation.y=-Math.PI/2;moldE.add(o)}
+for(let i=0;i<5;i++){const o=new THREE.Mesh(new THREE.CircleGeometry(.025+R()*.03,12),moldM);o.position.set(W-.003,.6+R()*.15,2.28+R()*.25);o.rotation.y=-Math.PI/2;moldE.add(o)}
+pile(2.4,4.6,2.8,4.98,.84,9,[0xffffff,0xd0402c,0x1d1d1f,0xc9ccd1],bh,.07);
+for(let i=0;i<9;i++)Cy(2.83,3.95+i*.12,.86,.98+R()*.14,.028,mat([0xc0392b,0x2e7d32,0xf4f4f4,0x8d6e63,0xf39c12][i%5]),bh,10);
+L(2.12,0,4.98,.2,0xf4f4f4,bh,.85);L(2.08,0,4.7,.16,0xeeeeee,bh,.85);L(2.02,-.14,6.1,.17,0xf0f0f0,bh,.85);
+const bx1=B(2.3,5.92,2.86,6.34,0,.36,mat(0xb88b57),bh);const bx2=B(2.36,5.98,2.8,6.28,.36,.68,mat(0xc49a66),bh);bx2.rotation.y=.12;
+L(2.5,1.42,5.4,.14,0x1d1d1f,bh,.9);B(2.62,5.2,2.77,5.3,1.42,1.72,mat(0xe8742b),bh);L(2.76,1.42,5.6,.1,0xe9e0c8,bh);
+for(const y of [.44,.82,1.3])pile(1.3,4.48,1.64,5.22,y,8,[0xffffff,0x2b6cb0,0xe74c3c,0x9b59b6,0xf1c40f,0xbdc3c7],bh,.07);
+pile(1.3,4.97,1.64,5.22,.04,4,[0xffffff,0xf1c40f],bh,.06);L(1.47,.27,4.75,.1,0xf3f3f3,bh,.6);
+L(1.75,0,4.55,.15,0xf2f2f2,bh,.85);Cy(1.8,5.12,0,.2,.13,mat(0x4a4a4c),bh);
+
+/* ---------- AFTER ---------- */
+const af=AFT;
+B(.06,.12,.96,1.62,.29,.37,mat(C.duvet),af);B(.06,1.5,.96,1.66,.37,.4,mat(0xe6e5e2),af);
+B(1.47,.14,2.07,.17,1.0,1.36,mat(C.black),af);B(1.74,.07,1.8,.13,.735,1.12,mat(C.dark),af);B(1.72,.07,1.82,.16,1.1,1.14,mat(C.dark),af);
+B(1.52,.42,1.97,.55,.735,.755,mat(0x18191c),af);B(2.05,.45,2.1,.53,.735,.76,mat(0x222222),af);
+B(1.08,.15,1.3,.36,.735,.75,steel,af);B(1.12,.16,1.14,.46,.75,.99,mat(0x2c3340),af);B(1.2,.16,1.22,.46,.75,.99,mat(0x222225),af);
+B(2.08,.24,2.38,.46,.735,.75,mat(0x9a9fa6),af);B(2.08,.22,2.38,.24,.75,.96,mat(0x80858c),af);
+Cy(2.33,.62,.735,.75,.06,mat(C.white),af);B(2.32,.61,2.34,.63,.75,1.18,mat(C.white),af);B(2.18,.56,2.36,.64,1.16,1.2,mat(C.white),af);
+Cy(1.32,.6,.735,.84,.04,mat(0xffffff),af);
+B(1.3,.1,2.1,.26,.58,.66,mat(C.dark),af);
+teaTable(2.42,.95,2.85,1.38,af);B(2.5,1.05,2.7,1.3,.6,.63,mat(0x2f5d8a),af);Cy(2.76,1.25,.6,.69,.035,mat(0xf5f0e6),af);
+plant(3.1,1.15,.8,1.1,af);plant(3.12,1.6,.8,.8,af);
+for(let i=0;i<5;i++)Cy(3.18,1.86+i*.08,.8,.98,.025,mat([0xe7a1b0,0x222222,0xc0392b,0xf2d7c9,0x6b4f9a][i]),af,10);
+B(2.98,.62,3.22,.86,.8,.83,mat(0xf0f0f0),af);B(2.99,.63,3.21,.85,.83,.86,mat(0x1d4f91),af);B(3.0,.64,3.2,.84,.86,.885,mat(0xc0392b),af);
+B(2.56,1.58,2.86,1.86,0,.56,mat(C.white),af);B(2.58,1.6,2.84,1.84,.56,.565,mat(0x9aa0a6),af);
+power(2.8,2.63,-Math.PI/2,af,false);
+Cy(2.82,2.12,0,.62,.065,mat(0x2a3a3a),af);
+for(let i=0;i<3;i++)Cy(2.42,2.63,i*.03,i*.03+.03,.2,mat(0x141414),af);
+hanger(.72,3.22,1.3,3.56,'x',[0x1d1d1f,0x40508a,0x5d6b5a,0x2e3440],af);
+const rod=new THREE.Mesh(new THREE.CylinderGeometry(.015,.015,1.7,8),steel);rod.rotation.x=Math.PI/2;rod.position.set(-.4,1.68,2.7);af.add(rod);
+const hc=[0x1f2329,0xe9e5dc,0x51607a,0x9b8f7b,0x2d2f33,0xc9ccd1,0x6b7d6a];
+for(let i=0;i<14;i++){const z=2.32+i*.085;B(-.62,z-.018,-.18,z+.018,1.0,1.66,mat(hc[i%7],{roughness:1}),af)}
+for(let i=0;i<3;i++){const z=1.9+i*.11;B(-.64,z-.03,-.16,z+.03,.86,1.66,mat(0xb9bcc2),af)}
+for(const [z1,z2] of [[2.3,2.76],[2.8,3.26]])for(let j=0;j<3;j++){B(-.76,z1,-.1,z2,.02+j*.245,.255+j*.245,mat(0xf3f3f1,{transparent:true,opacity:.93}),af);B(-.1,(z1+z2)/2-.06,-.085,(z1+z2)/2+.06,.12+j*.245,.15+j*.245,mat(C.dark),af)}
+B(-.75,1.86,-.3,2.26,.02,.62,mat(0x4a4d52),af);
+for(const z of [1.9,2.45,3.0]){B(-.75,z,-.2,z+.5,1.79,2.05,mat(0xe9e7e2),af);B(-.2,z+.18,-.19,z+.32,1.86,1.94,mat(0xffffff),af)}
+B(-.14,3.36,-.04,3.52,.02,.14,mat(0x7fb5d6),af);
+const tint=(x1,z1,x2,z2,c)=>{const m=new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.3,depthWrite:false});m.color.convertSRGBToLinear();const o=new THREE.Mesh(new THREE.PlaneGeometry(x2-x1,z2-z1),m);o.rotation.x=-Math.PI/2;o.position.set((x1+x2)/2,.018,(z1+z2)/2);o.renderOrder=1;af.add(o)};
+tint(0,0,1.05,2.14,0x6d7fd1);tint(1.02,0,2.42,1.55,0xc48236);tint(2.38,.55,W,2.25,0x4e9a68);tint(2.12,2.25,W,3.1,0xe0663e);tint(0,2.16,1.36,D,0x8b8f9b);
+{const pts=[[1.12,1.64],[2.1,1.64],[2.1,3.28],[1.12,3.28],[1.12,1.64]].map(([x,z])=>new THREE.Vector3(x,.022,z));const ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineDashedMaterial({color:0xffffff,dashSize:.1,gapSize:.07}));ln.computeLineDistances();af.add(ln)}
+for(const [x,z] of [[2.34,4.53],[2.84,4.53],[2.34,5.03],[2.84,5.03]])B(x-.015,z-.015,x+.015,z+.015,.86,1.2,steel,ah);
+B(2.33,4.52,2.86,5.05,1.18,1.2,mat(0xdcdfe2,{roughness:.4,metalness:.4}),ah);
+for(let i=0;i<4;i++)B(2.5+i*.07,4.7,2.51+i*.07,4.92,1.2,1.38,mat(i%2?0xffffff:0xd0402c),ah);
+B(2.3,5.92,2.56,6.32,0,.64,mat(0xf2f2f0),ah);B(2.3,5.92,2.56,6.32,.64,.67,mat(0x9aa0a6),ah);
+B(2.6,5.92,2.86,6.32,0,.64,mat(0xdfe3e6),ah);B(2.6,5.92,2.86,6.32,.64,.67,mat(0x6c8a9a),ah);
+B(2.4,5.22,2.86,5.68,1.42,1.6,mat(0xb89a6f),ah);
+Cy(1.46,4.62,1.3,1.52,.08,mat(C.black),ah);L(1.46,1.3,4.88,.075,0xffffff,ah,1);Cy(1.46,5.04,1.3,1.38,.035,mat(0x7aa0c8),ah);Cy(1.46,5.14,1.3,1.38,.035,mat(0x7aa0c8),ah);
+for(let i=0;i<4;i++)B(1.3,4.5+i*.12,1.62,4.6+i*.12,.82,1.1,mat(i%2?0xffffff:0xe4e2dd),ah);
+Cy(1.46,5.02,.82,.98,.05,glass,ah);Cy(1.46,5.16,.82,.98,.05,glass,ah);
+Cy(1.46,4.7,.44,.6,.13,mat(0x9a9da2,{metalness:.4,roughness:.4}),ah);Cy(1.46,5.02,.44,.56,.12,mat(0x4a4a4c),ah);
+for(const [x,z] of [[.06,4.12],[.76,4.12],[.06,4.76],[.76,4.76]])B(x-.015,z-.015,x+.015,z+.015,0,2.0,steel,ah);
+for(const y of [1.45,1.85])B(.05,4.11,.77,4.77,y,y+.02,mat(0xdedede),ah);
+B(.15,4.2,.45,4.5,1.47,1.6,mat(0xe8e2d6),ah);Cy(.6,4.6,1.47,1.65,.05,mat(0xff8a3d),ah);
+B(.78,4.3,1.12,4.65,0,.4,mat(0xc8b79a),ah);
+const keyT=new THREE.Group();HS.full.add(keyT);tg(keyT,'after');B(1.88,D2-.04,2.08,D2+.01,1.0,1.08,mat(C.dark),keyT);B(1.9,D2-.03,1.92,D2+.01,1.2,1.26,steel,keyT);B(1.98,D2-.03,2.0,D2+.01,1.2,1.26,steel,keyT);
+
+/* ---------- labels ---------- */
+const tagsEl=$('#tags');
+const labels=[
+ ['床垫包着塑料膜：易发霉',[.5,.45,1.0],'before',0,0],
+ ['床头挡住衣柜右侧',[-.35,1.35,2.0],'before',0,1],
+ ['小衣架约 20 件，挡衣柜门',[.32,1.8,3.25],'before',0,0],
+ ['健身架被当成晾衣架',[2.4,2.25,2.35],'before',0,0],
+ ['茶桌变成杂物台',[2.66,.8,.3],'before',0,1],
+ ['桌面：3 台电脑 + 文件 + 水壶',[1.6,1.45,.45],'before',0,1],
+ ['飘窗：文件、米桶、手办混放',[3.1,1.2,1.45],'before',0,1],
+ ['墙角疑似霉斑（结露）',[2.86,1.25,.06],'before',0,0],
+ ['水槽堆碗，地上垃圾袋',[2.5,1.15,4.75],'before',0,1],
+ ['层架过满，烤箱旁有塑料袋',[1.46,1.55,4.85],'before',0,1],
+ ['纸箱堆在门口',[2.58,.85,6.12],'before',0,1],
+ ['浴室地面、下水口发黑',[.1,.9,5.6],'before',0,1],
+ ['睡眠区：只放床品',[.5,.6,1.0],'after','var(--z1)',0],
+ ['工作区：桌面只留 6 样',[1.75,1.5,.4],'after','var(--z2)',0],
+ ['阅读角：茶桌 + 植物',[3.1,1.0,1.55],'after','var(--z3)',0],
+ ['运动区：健身架只用来练',[2.5,.9,2.95],'after','var(--z4)',0],
+ ['中央留空：拉伸冥想',[1.4,.05,2.2],'after','var(--z4)',0],
+ ['除湿机：晾衣 + 防结露',[2.72,.6,1.72],'after','var(--z3)',1],
+ ['衣柜：按频率分层',[-.4,2.15,2.75],'after','var(--z5)',0],
+ ['小衣架：最多 5 件',[1.0,1.75,3.4],'after','var(--z5)',1],
+ ['补给站：热水壶、茶具、补剂',[1.46,1.7,4.85],'after','var(--z6)',1],
+ ['分类垃圾桶',[2.58,.85,6.12],'after','var(--z6)',1],
+ ['磁吸钥匙托盘',[1.98,1.35,6.35],'after','var(--z6)',1],
+ ['洗衣机上方置物架',[.42,2.1,4.45],'after','var(--z6)',1]
+].map(([t,p,m,c,pr])=>{const e=document.createElement('span');e.className='tag'+(m==='before'?' bad':'');e.textContent=t;if(c)e.style.setProperty('--c',c);tagsEl.appendChild(e);return{e,m,pr,hz:p[2]>D,v:new THREE.Vector3(p[0],p[1],p[2]),w:0,h:0}});
+
+let mode='after',showTags=true,dirty=true,anim=null,wallSig='';
+const caps={before:'现状：红色标注是 12 个问题点。大部分问题有同一个原因：物品没有固定位置。',after:'改造后：6 个功能区。只移动茶桌、健身架、小衣架 3 件家具。点“现状”看问题点。'};
+function setMode(m){mode=m;BEF.visible=bh.visible=m==='before';AFT.visible=ah.visible=m==='after';tagged.forEach(o=>{o.visible=o.userData.m===m});$('#m-before').setAttribute('aria-pressed',String(m==='before'));$('#m-after').setAttribute('aria-pressed',String(m==='after'));$('#cap-text').textContent=caps[m];renderer.shadowMap.needsUpdate=true;dirty=true}
+$('#m-before').addEventListener('click',()=>setMode('before'));
+$('#m-after').addEventListener('click',()=>setMode('after'));
+$('#show-tags').addEventListener('change',e=>{showTags=e.target.checked;dirty=true});
+
+const views={room:{p:[5.5,6.9,6.6],t:[1.35,.3,1.8]},house:{p:[5.6,8.6,9.4],t:[1.0,0,3.2]},top:{p:[1.0,12.5,3.26],t:[1.0,0,3.2]},door:{p:[1.78,1.5,3.45],t:[1.25,.95,.9]}};
+function go(name,instant){const v=views[name];const a=stage.clientWidth/Math.max(1,stage.clientHeight);const t=new THREE.Vector3(...v.t);let p=new THREE.Vector3(...v.p);if(name!=='door'){const k=a<1.4?Math.pow(1.4/a,.65):1;p=t.clone().add(p.sub(t).multiplyScalar(k))}
+ document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===name)));
+ if(hall.visible!==(name!=='room')){hall.visible=name!=='room';renderer.shadowMap.needsUpdate=true}
+ if(instant||reduce){camera.position.copy(p);controls.target.copy(t);controls.update();dirty=true;return}
+ anim={p0:camera.position.clone(),t0:controls.target.clone(),p1:p,t1:t,s:performance.now()};dirty=true}
+document.querySelectorAll('#views button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v)));
+
+function placeTags(){const w=stage.clientWidth,h=stage.clientHeight,placed=[];
+ const list=labels.filter(L=>{if(L.m!==mode||!showTags||(L.hz&&!hall.visible)){L.e.style.visibility='hidden';return false}return true}).map(L=>({L,d:camera.position.distanceTo(L.v)+L.pr*100})).sort((a,b)=>a.d-b.d);
+ for(const {L} of list){const v=L.v.clone().project(camera);let ok=v.z<1&&v.x>-1&&v.x<1&&v.y>-1&&v.y<1;
+  if(ok){if(!L.w){L.w=L.e.offsetWidth;L.h=L.e.offsetHeight}const x=(v.x+1)/2*w,y=(1-v.y)/2*h;const r=[x-L.w/2-3,y-L.h-12,x+L.w/2+3,y];
+   ok=r[0]>2&&r[2]<w-2&&r[1]>60&&r[3]<h-60&&!placed.some(q=>r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1]);
+   if(ok){placed.push(r);L.e.style.transform=`translate(${(x-L.w/2).toFixed(1)}px,${(y-L.h-9).toFixed(1)}px)`}}
+  L.e.style.visibility=ok?'visible':'hidden'}}
+
+function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/Math.max(1,h);camera.updateProjectionMatrix();dirty=true}
+const ro=new ResizeObserver(size);ro.observe(stage);size();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{labels.forEach(L=>{L.w=0});dirty=true});
+controls.addEventListener('change',()=>{dirty=true});
+setMode('after');go('room',true);
+
+let visible=true,raf=0;
+const io=new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible){dirty=true;loop()}});io.observe(stage);
+function loop(){cancelAnimationFrame(raf);if(!visible)return;raf=requestAnimationFrame(loop);
+ if(anim){const k=Math.min(1,(performance.now()-anim.s)/700),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;camera.position.lerpVectors(anim.p0,anim.p1,e);controls.target.lerpVectors(anim.t0,anim.t1,e);if(k>=1)anim=null;dirty=true}
+ if(controls.update())dirty=true;
+ if(!dirty)return;dirty=false;
+ const p=camera.position;let sig='';for(const w of walls){const i=w.inside(p);w.full.visible=i;w.cut.visible=!i;sig+=i?1:0}
+ if(sig!==wallSig){wallSig=sig;renderer.shadowMap.needsUpdate=true}
+ renderer.render(scene,camera);placeTags()}
+loop();
+}
+}
+</script>
+</body>
+</html>
