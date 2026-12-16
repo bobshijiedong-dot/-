@@ -1,0 +1,58 @@
+[
+ {
+  "label": "tower-core-tokyo23",
+  "url": "https://suumo.jp/jj/chintai/ichiran/FR301FC001/?ar=030&bs=040&ta=13&sc=13101&sc=13102&sc=13103&sc=13104&sc=13105&sc=13106&sc=13107&sc=13108&sc=13109&sc=13110&sc=13111&sc=13112&sc=13113&sc=13114&sc=13115&sc=13116&sc=13117&sc=13118&sc=13119&sc=13120&sc=13121&sc=13122&sc=13123&cb=15.0&ct=18.0&mb=35&mt=50&co=1&et=10&md=03&md=04&tc=0400101&tc=0400301&tc=0400501&tc=0401004&pc=50"
+ },
+ {
+  "label": "tower-stretch-tokyo23",
+  "url": "https://suumo.jp/jj/chintai/ichiran/FR301FC001/?ar=030&bs=040&ta=13&sc=13101&sc=13102&sc=13103&sc=13104&sc=13105&sc=13106&sc=13107&sc=13108&sc=13109&sc=13110&sc=13111&sc=13112&sc=13113&sc=13114&sc=13115&sc=13116&sc=13117&sc=13118&sc=13119&sc=13120&sc=13121&sc=13122&sc=13123&cb=18.0&ct=22.0&mb=40&mt=50&co=1&et=10&md=03&md=04&tc=0400101&tc=0400301&tc=0400501&tc=0401004&pc=50"
+ },
+ {
+  "label": "tower-core-kanagawa",
+  "url": "https://suumo.jp/jj/chintai/ichiran/FR301FC001/?ar=030&bs=040&ta=14&sc=14109&sc=14131&sc=14132&sc=14133&sc=14134&sc=14135&sc=14136&sc=14137&cb=15.0&ct=18.0&mb=35&mt=50&co=1&et=10&md=03&md=04&tc=0400101&tc=0400301&tc=0400501&tc=0401004&pc=50"
+ },
+ {
+  "label": "tower-stretch-kanagawa",
+  "url": "https://suumo.jp/jj/chintai/ichiran/FR301FC001/?ar=030&bs=040&ta=14&sc=14109&sc=14131&sc=14132&sc=14133&sc=14134&sc=14135&sc=14136&sc=14137&cb=18.0&ct=22.0&mb=40&mt=50&co=1&et=10&md=03&md=04&tc=0400101&tc=0400301&tc=0400501&tc=0401004&pc=50"
+ },
+ {
+  "label": "tower-core-kawaguchi",
+  "url": "https://suumo.jp/jj/chintai/ichiran/FR301FC001/?ar=030&bs=040&ta=11&sc=11203&cb=15.0&ct=18.0&mb=35&mt=50&co=1&et=10&md=03&md=04&tc=0400101&tc=0400301&tc=0400501&tc=0401004&pc=50"
+ },
+ {
+  "label": "tower-stretch-kawaguchi",
+  "url": "https://suumo.jp/jj/chintai/ichiran/FR301FC001/?ar=030&bs=040&ta=11&sc=11203&cb=18.0&ct=22.0&mb=40&mt=50&co=1&et=10&md=03&md=04&tc=0400101&tc=0400301&tc=0400501&tc=0401004&pc=50"
+ },
+ {
+  "label": "all-core-meguro-setagaya",
+  "url": "https://suumo.jp/jj/chintai/ichiran/FR301FC001/?ar=030&bs=040&ta=13&sc=13110&sc=13112&cb=15.0&ct=18.0&mb=35&mt=50&co=1&et=10&md=03&md=04&tc=0400101&tc=0400301&tc=0400501&pc=50"
+ },
+ {
+  "label": "all-stretch-meguro-setagaya",
+  "url": "https://suumo.jp/jj/chintai/ichiran/FR301FC001/?ar=030&bs=040&ta=13&sc=13110&sc=13112&cb=18.0&ct=22.0&mb=40&mt=50&co=1&et=10&md=03&md=04&tc=0400101&tc=0400301&tc=0400501&pc=50"
+ },
+ {
+  "label": "all-core-kanagawa",
+  "url": "https://suumo.jp/jj/chintai/ichiran/FR301FC001/?ar=030&bs=040&ta=14&sc=14109&sc=14131&sc=14132&sc=14133&sc=14134&sc=14135&sc=14136&sc=14137&cb=15.0&ct=18.0&mb=35&mt=50&co=1&et=10&md=03&md=04&tc=0400101&tc=0400301&tc=0400501&pc=50"
+ },
+ {
+  "label": "all-stretch-kanagawa",
+  "url": "https://suumo.jp/jj/chintai/ichiran/FR301FC001/?ar=030&bs=040&ta=14&sc=14109&sc=14131&sc=14132&sc=14133&sc=14134&sc=14135&sc=14136&sc=14137&cb=18.0&ct=22.0&mb=40&mt=50&co=1&et=10&md=03&md=04&tc=0400101&tc=0400301&tc=0400501&pc=50"
+ },
+ {
+  "label": "all-core-kawaguchi",
+  "url": "https://suumo.jp/jj/chintai/ichiran/FR301FC001/?ar=030&bs=040&ta=11&sc=11203&cb=15.0&ct=18.0&mb=35&mt=50&co=1&et=10&md=03&md=04&tc=0400101&tc=0400301&tc=0400501&pc=50"
+ },
+ {
+  "label": "all-stretch-kawaguchi",
+  "url": "https://suumo.jp/jj/chintai/ichiran/FR301FC001/?ar=030&bs=040&ta=11&sc=11203&cb=18.0&ct=22.0&mb=40&mt=50&co=1&et=10&md=03&md=04&tc=0400101&tc=0400301&tc=0400501&pc=50"
+ },
+ {
+  "label": "anchor-sumida",
+  "url": "https://suumo.jp/jj/chintai/ichiran/FR301FC001/?ar=030&bs=040&ta=13&sc=13107&cb=20.0&ct=25.0&co=1&tc=0401103&pc=50"
+ },
+ {
+  "label": "anchor-sumida-bouon",
+  "url": "https://suumo.jp/jj/chintai/ichiran/FR301FC001/?ar=030&bs=040&ta=13&sc=13107&tc=0400506&pc=50"
+ }
+]
